@@ -5,8 +5,29 @@
 
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+            Padding="30,0">
+            <Label Text="加密" FontSize="30" Margin="0,0,0,10"/>
+            <Label Text="类型"
+                   FontSize="14"
+                   TextColor="Gray"
+                   Margin="0,0,0,4"
+                   />
+            <Picker><!--Title="类型"-->
+                <Picker.ItemsSource>
+                    <Array Type="{Type x:String}">
+                        <x:String>文本</x:String>
+                        <x:String>文件</x:String>
+                    </Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+            <Label Text="待加密内容"
+                   FontSize="14"
+                   TextColor="Gray"
+                   Margin="0,4,0,4"
+                   />
+            <Editor/>
+            <Label Text="解密" FontSize="30" Margin="0,10,0,10"/>
         </VerticalStackLayout>
     </ScrollView>
 
