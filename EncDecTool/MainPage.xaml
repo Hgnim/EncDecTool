@@ -6,11 +6,21 @@
     <ScrollView>
         <VerticalStackLayout
             Padding="30,0">
-            <Label Text="加密" Style="{StaticResource title}"/>
+            <!--<Label Text="加密" Style="{StaticResource title}"/>-->
+            <Label Text="操作" Style="{StaticResource ctrlTitle}"/>
+            <Picker x:Name="actionSel">
+                <Picker.ItemsSource>
+                    <Array Type="{Type x:String}">
+                        <x:String>加密</x:String>
+                        <x:String>解密</x:String>
+                    </Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
             <Label Text="类型"
                    Style="{StaticResource ctrlTitle}"
                    />
-            <Picker><!--Title="类型"-->
+            <Picker x:Name="iptTypeSel"><!--Title="类型"-->
                 <Picker.ItemsSource>
                     <Array Type="{Type x:String}">
                         <x:String>文本</x:String>
@@ -19,41 +29,17 @@
                 </Picker.ItemsSource>
                 <Picker.SelectedIndex>0</Picker.SelectedIndex>
             </Picker>
-            <Label Text="待加密内容"
+            <Label Text="输入内容"
                    Style="{StaticResource ctrlTitle}"
                    />
-            <Editor Style="{StaticResource textBox}"/>
+            <Editor x:Name="inputBox" Style="{StaticResource textBox}"/>
             <Label Text="密码"
                    Style="{StaticResource ctrlTitle}"
                    />
-            <Entry />
-            <Button Text="执行加密" Margin="0,4,0,0"/>
+            <Entry x:Name="pswBox"/>
+            <Button Text="执行操作" Margin="0,4,0,0" Clicked="runBtn_Clicked"/>
             <Label Text="输出" Style="{StaticResource ctrlTitle}"/>
-            <Editor Style="{StaticResource textBox}" IsReadOnly="True"/>
-            <Label Text="解密" Style="{StaticResource title}"/>
-            <Label Text="类型"
-                   Style="{StaticResource ctrlTitle}"
-                   />
-            <Picker>
-                <Picker.ItemsSource>
-                    <Array Type="{Type x:String}">
-                        <x:String>文本</x:String>
-                        <x:String>文件</x:String>
-                    </Array>
-                </Picker.ItemsSource>
-                <Picker.SelectedIndex>0</Picker.SelectedIndex>
-            </Picker>
-            <Label Text="待解密内容"
-                   Style="{StaticResource ctrlTitle}"
-                   />
-            <Editor Style="{StaticResource textBox}"/>
-            <Label Text="密码"
-                   Style="{StaticResource ctrlTitle}"
-                   />
-            <Entry />
-            <Button Text="执行解密" Margin="0,4,0,0"/>
-            <Label Text="输出" Style="{StaticResource ctrlTitle}"/>
-            <Editor Style="{StaticResource textBox}" IsReadOnly="True"/>
+            <Editor x:Name="outputBox" Style="{StaticResource textBox}" IsReadOnly="True"/>
         </VerticalStackLayout>
     </ScrollView>
 
