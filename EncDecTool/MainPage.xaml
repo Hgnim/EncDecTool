@@ -49,6 +49,10 @@
             <Button Text="执行操作" Margin="0,4,0,0" Clicked="RunBtn_Clicked"/>
             <Label Text="输出" Style="{StaticResource ctrlTitle}"/>
             <Editor x:Name="outputBox" Style="{StaticResource textBox}" IsReadOnly="True"/>
+
+
+            <Label Text="V0.0.0.20261218-alpha" HorizontalOptions="Start" VerticalOptions="Start" Margin="0,20,0,0"/>
+            <Label Text="https://github.com/Hgnim/EncDecTool" HorizontalOptions="End" VerticalOptions="End"/>
         </VerticalStackLayout>
     </ScrollView>
 
