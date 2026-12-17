@@ -28,59 +28,67 @@ namespace EncDecTool.Crypto
 		}
 
 		/// <summary>
-		/// 字符串加密
+		/// v1版本的加密算法
+		/// 唯一编号：HgnimCryptoN0
+		/// 命名：ASE256-HgimV1
 		/// </summary>
-		/// <param name="inputContent">字符串内容</param>
-		/// <param name="password">密码</param>
-		/// <returns></returns>
-		public static string Encrypt(string inputContent, string password) {
-			byte[] salt = RandomNumberGenerator.GetBytes(SaltSize);
-			byte[] nonce = RandomNumberGenerator.GetBytes(NonceSize);
-			byte[] plain = Encoding.UTF8.GetBytes(inputContent);
-			byte[] cipher = new byte[plain.Length];
-			byte[] tag = new byte[TagSize];
+		internal static class HgV1 {
+			/// <summary>
+			/// 字符串加密
+			/// </summary>
+			/// <param name="inputContent">字符串内容</param>
+			/// <param name="password">密码</param>
+			/// <returns></returns>
+			public static string Encrypt(string inputContent, string password) {
+				byte[] iptBytes = Encoding.UTF8.GetBytes(inputContent);
 
-			byte[] key = DeriveAesKey(password, salt);
+				byte[] salt = RandomNumberGenerator.GetBytes(SaltSize);
+				byte[] nonce = RandomNumberGenerator.GetBytes(NonceSize);
+				byte[] cipher = new byte[iptBytes.Length];
+				byte[] tag = new byte[TagSize];
 
-			using (var aes = new AesGcm(key, TagSize))
-				aes.Encrypt(nonce, plain, cipher, tag);
+				byte[] key = DeriveAesKey(password, salt);
 
-			byte[] payload = new byte[SaltSize + NonceSize + cipher.Length + TagSize];
-			Buffer.BlockCopy(salt, 0, payload, 0, SaltSize);
-			Buffer.BlockCopy(nonce, 0, payload, SaltSize, NonceSize);
-			Buffer.BlockCopy(cipher, 0, payload, SaltSize + NonceSize, cipher.Length);
-			Buffer.BlockCopy(tag, 0, payload, SaltSize + NonceSize + cipher.Length, TagSize);
+				using (var aes = new AesGcm(key, TagSize))
+					aes.Encrypt(nonce, iptBytes, cipher, tag);
 
-			return Convert.ToBase64String(payload);
-		}
+				byte[] outBytes = new byte[SaltSize + NonceSize + cipher.Length + TagSize];
+				Buffer.BlockCopy(salt, 0, outBytes, 0, SaltSize);
+				Buffer.BlockCopy(nonce, 0, outBytes, SaltSize, NonceSize);
+				Buffer.BlockCopy(cipher, 0, outBytes, SaltSize + NonceSize, cipher.Length);
+				Buffer.BlockCopy(tag, 0, outBytes, SaltSize + NonceSize + cipher.Length, TagSize);
 
-		/// <summary>
-		/// 字符串加密的密文解密
-		/// </summary>
-		/// <param name="inputContent">密文输入</param>
-		/// <param name="password">密码</param>
-		/// <returns></returns>
-		public static string Decrypt(string inputContent, string password) {
-			byte[] iptBytes = Convert.FromBase64String(inputContent);
+				return Convert.ToBase64String(outBytes);
+			}
 
-			byte[] salt = new byte[SaltSize];
-			byte[] nonce = new byte[NonceSize];
-			byte[] tag = new byte[TagSize];
-			int cipherLen = iptBytes.Length - SaltSize - NonceSize - TagSize;
-			byte[] cipher = new byte[cipherLen];
+			/// <summary>
+			/// 字符串加密的密文解密
+			/// </summary>
+			/// <param name="inputContent">密文输入</param>
+			/// <param name="password">密码</param>
+			/// <returns></returns>
+			public static string Decrypt(string inputContent, string password) {
+				byte[] iptBytes = Convert.FromBase64String(inputContent);
 
-			Buffer.BlockCopy(iptBytes, 0, salt, 0, SaltSize);
-			Buffer.BlockCopy(iptBytes, SaltSize, nonce, 0, NonceSize);
-			Buffer.BlockCopy(iptBytes, SaltSize + NonceSize, cipher, 0, cipherLen);
-			Buffer.BlockCopy(iptBytes, SaltSize + NonceSize + cipherLen, tag, 0, TagSize);
+				byte[] salt = new byte[SaltSize];
+				byte[] nonce = new byte[NonceSize];
+				byte[] tag = new byte[TagSize];
+				int cipherLen = iptBytes.Length - SaltSize - NonceSize - TagSize;
+				byte[] cipher = new byte[cipherLen];
 
-			byte[] key = DeriveAesKey(password, salt);
-			byte[] outBytes = new byte[cipher.Length];
+				Buffer.BlockCopy(iptBytes, 0, salt, 0, SaltSize);
+				Buffer.BlockCopy(iptBytes, SaltSize, nonce, 0, NonceSize);
+				Buffer.BlockCopy(iptBytes, SaltSize + NonceSize, cipher, 0, cipherLen);
+				Buffer.BlockCopy(iptBytes, SaltSize + NonceSize + cipherLen, tag, 0, TagSize);
 
-			using (var aes = new AesGcm(key, TagSize))
-				aes.Decrypt(nonce, cipher, tag, outBytes);
+				byte[] key = DeriveAesKey(password, salt);
+				byte[] outBytes = new byte[cipher.Length];
 
-			return Encoding.UTF8.GetString(outBytes);
+				using (var aes = new AesGcm(key, TagSize))
+					aes.Decrypt(nonce, cipher, tag, outBytes);
+
+				return Encoding.UTF8.GetString(outBytes);
+			}
 		}
 	}
 }

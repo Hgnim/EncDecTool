@@ -17,6 +17,15 @@
                 </Picker.ItemsSource>
                 <Picker.SelectedIndex>0</Picker.SelectedIndex>
             </Picker>
+            <Label Text="算法" Style="{StaticResource ctrlTitle}"/>
+            <Picker x:Name="cryptoSel">
+                <Picker.ItemsSource>
+                    <Array Type="{Type x:String}">
+                        <x:String>hgnim-crypto-n0</x:String>
+                    </Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
             <Label Text="类型"
                    Style="{StaticResource ctrlTitle}"
                    />
@@ -24,7 +33,7 @@
                 <Picker.ItemsSource>
                     <Array Type="{Type x:String}">
                         <x:String>文本</x:String>
-                        <x:String>文件</x:String>
+                        <!--<x:String>文件</x:String>-->
                     </Array>
                 </Picker.ItemsSource>
                 <Picker.SelectedIndex>0</Picker.SelectedIndex>
@@ -37,7 +46,7 @@
                    Style="{StaticResource ctrlTitle}"
                    />
             <Entry x:Name="pswBox"/>
-            <Button Text="执行操作" Margin="0,4,0,0" Clicked="runBtn_Clicked"/>
+            <Button Text="执行操作" Margin="0,4,0,0" Clicked="RunBtn_Clicked"/>
             <Label Text="输出" Style="{StaticResource ctrlTitle}"/>
             <Editor x:Name="outputBox" Style="{StaticResource textBox}" IsReadOnly="True"/>
         </VerticalStackLayout>
