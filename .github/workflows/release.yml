@@ -1,0 +1,131 @@
+name: Build And Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write #创建github release需要的写权限
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        lfs: true #启用lfs支持
+
+    - name: Pull LFS files #拉取lfs中的实际文件
+      run: git lfs pull
+
+    - name: Install .NET Core 9.0
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+    
+    - name: Install MAUI Windows workload
+      run: dotnet workload install maui-windows
+    
+    - name: Publish Windows
+      shell: pwsh
+      run: |
+        dotnet publish -f net9.0-windows10.0.19041.0 -p:PublishProfile=WindowsRelease -o "${{ github.workspace }}\publish-windows"
+    
+    - name: Make Zip of Windows Publish
+      shell: pwsh
+      run: |
+        Compress-Archive -Path "${{ github.workspace }}\publish-windows\*" `
+          -DestinationPath "${{ github.workspace }}\windows-publish-${{ github.ref_name }}.zip"
+
+    - name: Upload Windows artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: windows-zip
+        path: windows-publish-*.zip
+        if-no-files-found: error
+  
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        lfs: true #启用lfs支持
+
+    - name: Pull LFS files #拉取lfs中的实际文件
+      run: git lfs pull
+
+    - name: Install .NET Core 9.0
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Install MAUI Android workload
+      run: dotnet workload install maui-android
+
+    - name: Decode keystore
+      env:
+        KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      run: |
+        echo "$KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/ks.keystore"
+
+    - name: Publish Android
+      run: |
+        dotnet publish -f net9.0-android \
+          -p:PublishProfile=AndroidRelease \
+          -p:AndroidSigningKeyStore="$GITHUB_WORKSPACE/ks.keystore" \
+          -p:AndroidSigningStorePass="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+          -p:AndroidSigningKeyAlias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+          -p:AndroidSigningKeyPass="${{ secrets.ANDROID_KEY_PASSWORD }}" \
+          -o "${{ github.workspace }}/publish-android"
+
+    - name: Rename APK with Version
+      run: |
+        cd "${{ github.workspace }}/publish-android"
+        for f in $(find . -name '*-Signed.apk'); do
+          cp "$f" "${{ github.workspace }}/android-${{ github.ref_name }}.apk"
+        done
+
+    - name: Upload Android artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: android-apk
+        path: android-*.apk
+        if-no-files-found: error
+  
+  release:
+    needs: [build-windows, build-android]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download Windows artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: windows-zip
+        path: artifacts/windows-zip
+    
+    - name: Download Android artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: android-apk
+        path: artifacts/android-apk
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: ${{ github.ref_name }}
+        name: ${{ github.ref_name }}
+        draft: false
+        prerelease: false
+        generate_release_notes: true
+        files: |
+          artifacts/android-apk/*.apk
+          artifacts/windows-zip/*.zip
