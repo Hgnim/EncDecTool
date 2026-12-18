@@ -26,7 +26,8 @@ jobs:
     - name: Install .NET Core 9.0
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        global-json-file: global.json
+#        dotnet-version: '9.0.x'
     
     - name: Install MAUI Windows workload
       run: dotnet workload install maui-windows
@@ -65,10 +66,11 @@ jobs:
     - name: Install .NET Core 9.0
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        global-json-file: global.json
+#        dotnet-version: '9.0.x'
 
     - name: Install MAUI Android workload
-      run: dotnet workload install maui-android
+      run: dotnet workload install maui-android android
 
     - name: Decode keystore
       env:
