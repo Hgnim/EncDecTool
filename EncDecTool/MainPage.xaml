@@ -51,7 +51,7 @@
             <Editor x:Name="outputBox" Style="{StaticResource textBox}" IsReadOnly="True"/>
 
 
-            <Label Text="V0.0.0.20261218-alpha" HorizontalOptions="Start" VerticalOptions="Start" Margin="0,20,0,0"/>
+            <Label Text="V0.0.0.20261219-alpha" HorizontalOptions="Start" VerticalOptions="Start" Margin="0,20,0,0"/><!--版本号，更新时需更改-->
             <Label Text="https://github.com/Hgnim/EncDecTool" HorizontalOptions="End" VerticalOptions="End"/>
         </VerticalStackLayout>
     </ScrollView>

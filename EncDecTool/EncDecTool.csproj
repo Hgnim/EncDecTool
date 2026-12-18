@@ -34,8 +34,8 @@
 		<!--<ApplicationDisplayVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">$(Version)</ApplicationDisplayVersion>-->
 		<!--<ApplicationDisplayVersion>0.0.0.20261218</ApplicationDisplayVersion>-->
 		<!--<ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>-->
-		<ApplicationDisplayVersion>0.0.0</ApplicationDisplayVersion>
-		<ApplicationVersion>1</ApplicationVersion>
+		<ApplicationDisplayVersion>0.0.0</ApplicationDisplayVersion><!--版本号，更新时需更改-->
+		<ApplicationVersion>1</ApplicationVersion><!--版本号，更新时需更改--><!--整数版本号，且大于0。例如：1.0.0可写作10000，1.2.3可写作10203，1.234.567可写作1234567。该版本号只能增加，不能减少。最大十位数。-->
 
 		<!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
 		<WindowsPackageType>None</WindowsPackageType><!--注释该项。如果不注释，vs的发布按钮将会变为不可用--><!--再批注，当前发布按钮是引导创建安装包的，目前对该项目来说没用。需自己创建发布配置文件--><!--再再批注，不能注释，注释后调试生成会失败-->
@@ -59,11 +59,11 @@
 		<AssemblyName>加解密工具</AssemblyName>
 
 
-		<Version>0.0.0.1218</Version>
+		<Version>0.0.0.1219</Version><!--版本号，更新时需更改-->
 		<AssemblyVersion>$(Version)</AssemblyVersion>
 		<FileVersion>$(Version)</FileVersion>
-		<VersionPrefix>0.0.0.20261218</VersionPrefix>
-		<VersionSuffix>alpha</VersionSuffix>
+		<VersionPrefix>0.0.0.20261219</VersionPrefix><!--版本号，更新时需更改-->
+		<VersionSuffix>alpha</VersionSuffix><!--版本号后缀，更新时可能需更改-->
 
 		<CheckEolWorkloads>false</CheckEolWorkloads><!--抑制EOL检查，避免因NET9过时而报错。后续有时间再升级至NET10-->
 	</PropertyGroup>
