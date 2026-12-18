@@ -30,7 +30,7 @@ jobs:
 #        dotnet-version: '9.0.x'
     
     - name: Install MAUI Windows workload
-      run: dotnet workload install maui-windows
+      run: dotnet workload install maui-windows maui-android
     
     - name: Publish Windows
       shell: pwsh
