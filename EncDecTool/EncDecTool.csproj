@@ -64,6 +64,8 @@
 		<FileVersion>$(Version)</FileVersion>
 		<VersionPrefix>0.0.0.20261218</VersionPrefix>
 		<VersionSuffix>alpha</VersionSuffix>
+
+		<CheckEolWorkloads>false</CheckEolWorkloads><!--抑制EOL检查，避免因NET9过时而报错。后续有时间再升级至NET10-->
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -85,7 +87,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<!--<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />-->
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.30" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="9.0.8" />
 	</ItemGroup>
 
